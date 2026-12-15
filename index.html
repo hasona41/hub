@@ -148,7 +148,7 @@ footer{max-width:640px;margin:0 auto;padding:8px 18px 40px;color:#5d7270;font-si
   }
 
   function show(data, password){
-    try { sessionStorage.setItem(KEY, password); } catch(e){}
+    try { localStorage.setItem(KEY, password); } catch(e){}
     render(data);
   }
 
@@ -169,7 +169,7 @@ footer{max-width:640px;margin:0 auto;padding:8px 18px 40px;color:#5d7270;font-si
   });
 
   document.getElementById('out').addEventListener('click', function(){
-    try { sessionStorage.removeItem(KEY); } catch(e){}
+    try { localStorage.removeItem(KEY); } catch(e){}
     app.hidden = true;
     lock.hidden = false;
     pw.value = '';
@@ -180,7 +180,7 @@ footer{max-width:640px;margin:0 auto;padding:8px 18px 40px;color:#5d7270;font-si
   });
 
   var saved = null;
-  try { saved = sessionStorage.getItem(KEY); } catch(e){}
+  try { saved = localStorage.getItem(KEY); } catch(e){}
   if (saved) { unlock(saved).then(function(data){ render(data); }).catch(function(){}); }
 
   var deferred = null;
