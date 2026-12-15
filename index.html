@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لوحة مواقعي</title>
+<meta name="theme-color" content="#0b0f10">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#0b0f10;--card:#101617;--line:#1e2a2b;--txt:#e9f2f1;--dim:#89a2a0;--acc:#31e0c0}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1100px 520px at 50% -12%,#0f1c1d,#0b0f10 62%);background-attachment:fixed;color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.55}
+a{color:inherit}
+.wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:22px}
+.lockcard{width:100%;max-width:360px;text-align:center}
+.logo{width:54px;height:54px;margin:0 auto 16px;border-radius:16px;background:linear-gradient(140deg,#31e0c0,#0f7f74);display:flex;align-items:center;justify-content:center;color:#06201d;font-weight:800;font-size:22px;letter-spacing:.5px}
+h1{font-size:20px;margin:0 0 6px;font-weight:700;letter-spacing:.2px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 18px}
+form{display:flex;flex-direction:column;gap:10px}
+input[type=password]{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#0d1414;color:var(--txt);font-size:15px;outline:none;text-align:center}
+input[type=password]:focus{border-color:#2b6f68;box-shadow:0 0 0 3px rgba(49,224,192,.08)}
+button{cursor:pointer;font-family:inherit}
+form button{padding:13px;border-radius:12px;border:0;background:linear-gradient(140deg,#31e0c0,#17a294);color:#04231f;font-weight:700;font-size:15px}
+.err{color:#ff8f8f;font-size:13px;margin:12px 0 0}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 18px 6px;max-width:640px;margin:0 auto}
+header h1{font-size:19px}
+header .sub{margin:2px 0 0;font-size:12.5px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:10px;padding:7px 11px;font-size:12px}
+main{max-width:640px;margin:0 auto;padding:8px 18px 90px}
+section{margin:20px 0 0}
+section h2{font-size:12.5px;font-weight:600;color:var(--acc);letter-spacing:.4px;margin:0 0 9px;display:flex;align-items:center;gap:8px}
+section h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;text-decoration:none;transition:border-color .15s,transform .15s}
+.item:active{transform:scale(.995);border-color:#2b6f68}
+.item .t{font-size:14.5px;font-weight:600}
+.item .d{font-size:12px;color:var(--dim);margin-top:1px}
+.item .arrow{margin-inline-start:auto;color:var(--dim);font-size:14px}
+.chip{display:inline-block;font-size:10.5px;color:#7fe3d2;border:1px solid #1d5b53;background:#0c1f1d;border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:2px}
+footer{max-width:640px;margin:0 auto;padding:8px 18px 40px;color:#5d7270;font-size:11.5px;text-align:center}
+.install{position:fixed;inset-inline:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(11,15,16,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:center}
+.install button{background:linear-gradient(140deg,#31e0c0,#17a294);color:#04231f;border:0;border-radius:11px;padding:10px 16px;font-weight:700;font-size:13.5px}
+.install span{color:var(--dim);font-size:12px}
+</style>
+</head>
+<body>
+
+<div id="lock" class="wrap">
+  <div class="lockcard">
+    <div class="logo">ح</div>
+    <h1>لوحة مواقعي</h1>
+    <p class="sub">كل المواقع اللي عملتها في مكان واحد.<br>اكتب كلمة السر مرة واحدة بس.</p>
+    <form id="f" autocomplete="on">
+      <input id="pw" type="password" name="pw" dir="ltr" autocomplete="current-password" placeholder="كلمة السر" required>
+      <button type="submit" id="go">دخول</button>
+    </form>
+    <p id="err" class="err" hidden>كلمة السر غلط، جرب تاني.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div>
+      <h1>لوحة مواقعي</h1>
+      <p class="sub">اضغط على أي حاجة تفتحها.</p>
+    </div>
+    <button class="ghost" id="out">قفل</button>
+  </header>
+  <main id="list"></main>
+  <footer>م/ حسن التميمي</footer>
+  <div class="install" id="install" hidden>
+    <button id="ib">ثبّت التطبيق على الشاشة</button>
+    <span>يفتح زي أي تطبيق</span>
+  </div>
+</div>
+
+<script id="blob" type="application/json">{"v":1,"alg":"AES-GCM","kdf":"PBKDF2-SHA256","it":310000,"salt":"0YtjRv2ciiwqgY6Uuvc51A==","iv":"85BgTxCO7awGagpu","ct":"9+O5Xcwo8gpPJlEY0CKc5tmfRgH/oFB2XsSaIhx9h9vTkbnGB8wcNwOG+CnGenqpmKL9J1Qc4GUW9eKEOYgZXkFnebibkVGw8DCSmBieSBc1DuJLRRUde6HZD3MnU1G7tS1/7JvXp//OYO5ii261eLo6jH///JiCxS32TBcMcX9pg+n5g4t6BC3osAe2+CFblAc64/Wf9thtP0co2/q8uausBF9Svy4+XcAKRFeFRpyKqdfqiCPh65TOEsS0hvUS4FlP4S0Oqpi9FeWFOQqD0K6PZvFDG9UnXfzpZeDGUQOgj6xDTjNwYIA66DvLOYsqoWvyile5lCfgrE5/DuVOI+usMLEId8k59PsHvgU3mRxPBWjdHZUYrsEud7em4ZkK3JAb9TYFuhbZ0+vEvSD4KCURBEn8RvlnB2i319ZnJ/qTGevnqMeVj2NGk1fy6aABMZKWcECMHeacSLlKCRQA3LZp3i9BaA2Xwm2wDyK8vODAjVWd5KTDx98saGEKsPya67mb5GUBbO+l/eQRkaj1I8ewBN8Xjzkml0lZcE0bqW51/biZGkVs4dcVhmdAeL+PImO/KfIIx2W4OiX7tv/5Ql/KyP+KTWamTIqLa0gqt1FanfxpB2tidBsg8t72GpNv4YESSYqECwACem1JgLowFyy5hkF9wOb4hEQOFoX00kCs04BRhBa0DpReBfW5jofZMkEVMx7yF/5FuHjnUtIF5qGiqFYTzRfW4NV4ZsPiRgYVIKzFHe6I2kuR7IM55DfeRY0gCKvN9Rq6dtnGhTbXkB7pbi7QCBz0gVD9GohiVgIHUnEaDATvA0QXi0JvaajfpbBYbhMhn47E8CZH/6tI4UHhFz/Qu1h86BXTb6+xDLWpkkxt3UqdpyxKm0EAOiTERvhDt4BsqJH/A1bjm4fKrA5o9JkKPcJUkXVmXVZOOWsmdvKUQdcNLaDURC4k9UIOTNwvp8mhilO6TJ0qGS+T51uIgrZwKZpuQScBsMC5bdsxKZhHinxUd1TP20ZD54gY+7Tz7W+sfop4NKX0ATOY9piEQRDUzBPW8hGIFk/OiiXK3vBZcv9cVv9LhaXDpDUUbxh4g0qKOLI9dJqv7MV9TEBaEswSAbbyIZ1EugxQZxU7djh9Rb7LHANzU3YDSweXgG6ijBRWMdYnezx/KL+C0T891UanflAxQSHNQsYW1VXfvXoCsryQlT952NDRtkLUXMXQG61XIeU/OiBYOt+Cl5V2WCk+uqHVe0Yi+ebHeyNcIt7Pr2qgidEDRHI4BxI9DZdKsdkP+6jpBHHHP2AvKI402lL8x6nZdsAflXgGscI1PQbTXwxv+lWMKurGWqZNV0Ann6xzz1vHtOT9gjRCpFElPJqKIEWdUYNQfk2gCpYiRStbnpPcIOgf9Fcht/oopzAeWWjihCk/sAhuTQbC70EdI21pwE2bn9Z+dqQvy9HEAHuDkz9G+FKnNotJcTmmtIrza98hu7C12T9jd15FZWlFUaKVzrQx6EXer45g7mMFxgxp3xBMP36h/amBCczw80mCXrdTPE5MPJxsdTvMbDL9Lf262jMJr/tjgANC4lnfLVQzI5qrEEMBiVCF/vtRlAeeOBRolO03v07vsM5+ba2mU0IYR0bcO8l0LZ183sCHY7bn1l/LzkFivoB5p2XWLZ6voNdE58AYDmzyGOVei23OKtItTbxtsIsu8sIMvMbyS04d62g/6HZ4pdRVnLT8pO743HTiBaIUy6/OHIfgYfPN6zQGVz0pf2UDKkDKERoF6M7/A/7qGC4a1vMbns1TinveyP3KKxH7ytc0j4L2quH+lykf/cg8Cm3v/pXA7ZbI1WFySCq2tk5Yk5iGUeqQrA0EXEWHfRfuXsMevE91r0vt20BwWI8kUV8x7CjUqtFpORaFqy8rnW3qz9OTGzPGPvJXKegMmqEh5m6usYf0aMGbef7pxJJBMJ9VYY9gSGWgSBNEezy3/N+ahb0Z6SNk3FMLUVuFZ9JmKZ6DtC6XIeIyWei4ZF7UAGUzPOKQLISIJBFaJaESslyrlU3jpi4GohVj2EGzvWIFTQBiPmvEvcClPo+N7JB7iu0m1E1Pieaeu5+K5aQYOmGoXtxx1eO0y15pOg9XORc57hK9yo8f2yPwwhtyxOrANoaacNCGI7X3s7XHAOyezO0yPwzMiOXJSE9ntEmwgO+qPY9VJAOgDZU7cc3dmNfBwl5Z9NI+biEEXbCaatIsxtyK4Wvywj7EVhpkUvb9WK/qksCkAqYHdeXSFCQF76fKbK5AoeMU+269ZAqsPt6MzY/9uY8CNmVKzi2uTEwr2JUQuybcRhGipdlXJaQtFmIwHVndpdsmS+d1pvUGToYX9FrESxkABKBLONkzM9EXRhl/xa3GpcU+rG5O8YPxtTpTtQjH0L8Osw5fM/JJMBxfdAUfbEp3a+IWbi8i+6rYrzc8mj741zg5gjfzzyqSVNQz4Gf6h5Z3YxJMbdeKthdGSWZdQbEewjnxIPXVhalIVf8dPWZ2QVOlpx53YVcNPKm4B8MmmC8qST+urmPeE8Ww7PE8Mp6W0suOIKPttsblm0S8bY4mqTc8j+JoSb8Q0uPxsoaHrfHnf1+71Rhod7oRxse1kQ4pAspaBtm6Ft6SHnWLVfdjWxLgJCBw1UYaa2L62xuOe0+N4NsXWYnjiRscSEaDQBCB4zAQPKhfJvtnFpOo0oBJ8uVU33BIe6f5udBZ7eo+i0m8akZwFHkmQ2A/THez1xdnnd/eOTyF2V9LDVV6oLc61EUoXkwEYJWlSRKspsXgv8d36QA5iMJ8CtGzmyGsd4GO5KPp1cIvBs5YjCmp7zTMeljshKrWPlUUn3oRrgtn2SLAvEaiJjkfG4HvvzbK9pnxCFqVRKusISnPRNlAKHCMhUl6FQ=="}</script>
+<script>
+(function(){
+  var B = JSON.parse(document.getElementById('blob').textContent);
+  var KEY = 'hub-key-v1';
+  var lock = document.getElementById('lock'), app = document.getElementById('app');
+  var pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
+
+  function b64(s){ var bin = atob(s), u = new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) u[i]=bin.charCodeAt(i); return u; }
+
+  function deriveKey(password, salt){
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey'])
+      .then(function(km){
+        return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:310000, hash:'SHA-256'}, km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+      });
+  }
+
+  function unlock(password){
+    var salt = b64(B.salt), iv = b64(B.iv), ct = b64(B.ct);
+    return deriveKey(password, salt).then(function(k){
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:iv}, k, ct);
+    }).then(function(pt){
+      return JSON.parse(new TextDecoder().decode(pt));
+    });
+  }
+
+  function render(data){
+    var main = document.getElementById('list');
+    main.innerHTML = '';
+    data.sections.forEach(function(s){
+      var sec = document.createElement('section');
+      var h = document.createElement('h2');
+      h.textContent = s.title;
+      sec.appendChild(h);
+      s.items.forEach(function(it){
+        var a = document.createElement('a');
+        a.className = 'item';
+        a.href = it.u;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        var box = document.createElement('div');
+        var t = document.createElement('div');
+        t.className = 't';
+        t.textContent = it.t;
+        if (it.lock) {
+          var c = document.createElement('span');
+          c.className = 'chip';
+          c.textContent = 'دخول';
+          t.appendChild(c);
+        }
+        box.appendChild(t);
+        if (it.d) {
+          var d = document.createElement('div');
+          d.className = 'd';
+          d.textContent = it.d;
+          box.appendChild(d);
+        }
+        var ar = document.createElement('div');
+        ar.className = 'arrow';
+        ar.textContent = '↗';
+        a.appendChild(box);
+        a.appendChild(ar);
+        sec.appendChild(a);
+      });
+      main.appendChild(sec);
+    });
+    lock.hidden = true;
+    app.hidden = false;
+  }
+
+  function show(data, password){
+    try { sessionStorage.setItem(KEY, password); } catch(e){}
+    render(data);
+  }
+
+  function fail(){
+    err.hidden = false;
+    go.disabled = false;
+    go.textContent = 'دخول';
+    pw.select();
+  }
+
+  document.getElementById('f').addEventListener('submit', function(e){
+    e.preventDefault();
+    err.hidden = true;
+    go.disabled = true;
+    go.textContent = 'بيفتح…';
+    var password = pw.value.trim();
+    unlock(password).then(function(data){ show(data, password); }).catch(fail);
+  });
+
+  document.getElementById('out').addEventListener('click', function(){
+    try { sessionStorage.removeItem(KEY); } catch(e){}
+    app.hidden = true;
+    lock.hidden = false;
+    pw.value = '';
+    go.disabled = false;
+    go.textContent = 'دخول';
+    err.hidden = true;
+    pw.focus();
+  });
+
+  var saved = null;
+  try { saved = sessionStorage.getItem(KEY); } catch(e){}
+  if (saved) { unlock(saved).then(function(data){ render(data); }).catch(function(){}); }
+
+  var deferred = null;
+  var bar = document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferred = e;
+    bar.hidden = false;
+  });
+  document.getElementById('ib').addEventListener('click', function(){
+    if (!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred = null; bar.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function(){ bar.hidden = true; });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+})();
+</script>
+</body>
+</html>
